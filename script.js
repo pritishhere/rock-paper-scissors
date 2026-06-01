@@ -1,7 +1,9 @@
-console.log("Hello World")
-// 1. Move scores to the top (Global Scope)
 let humanScore = 0;
 let computerScore = 0;
+
+// Select elements from the DOM
+const roundResult = document.querySelector('#round-result');
+const scoreDisplay = document.querySelector('#score');
 
 function getComputerChoice() {
     const randomNum = Math.random();
@@ -10,42 +12,37 @@ function getComputerChoice() {
     else return "scissors";
 }
 
-function getHumanChoice() {
-    return prompt("Enter rock, paper, or scissors:").toLowerCase();
-}
-
 function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
-        console.log("It's a tie!");
+        roundResult.textContent = "It's a tie!";
     } else if (
         (humanChoice === "rock" && computerChoice === "scissors") ||
         (humanChoice === "paper" && computerChoice === "rock") ||
         (humanChoice === "scissors" && computerChoice === "paper")
     ) {
-        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        roundResult.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
         humanScore++;
     } else {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+        roundResult.textContent = `You lose! ${computerChoice} beats ${humanChoice}`;
         computerScore++;
+    }
+
+    // Update the score display
+    scoreDisplay.textContent = `Player: ${humanScore} - Computer: ${computerScore}`;
+
+    // Check for 5 points
+    if (humanScore === 5 || computerScore === 5) {
+        const winner = humanScore === 5 ? "Player wins the game!" : "Computer wins the game!";
+        roundResult.textContent = `GAME OVER: ${winner}`;
+        humanScore = 0; // Reset
+        computerScore = 0;
     }
 }
 
-function playGame() {
-    // Round 1
-    playRound(getHumanChoice(), getComputerChoice());
-    // Round 2
-    playRound(getHumanChoice(), getComputerChoice());
-    // Round 3
-    playRound(getHumanChoice(), getComputerChoice());
-    // Round 4
-    playRound(getHumanChoice(), getComputerChoice());
-    // Round 5
-    playRound(getHumanChoice(), getComputerChoice());
-
-    // Final result
-    console.log("--- GAME OVER ---");
-    console.log("Final Score: Human " + humanScore + " | Computer " + computerScore);
-}
-
-// 2. Start the game by calling the function
-playGame();
+// Add Event Listeners to all buttons
+const buttons = document.querySelectorAll('button');
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        playRound(button.id, getComputerChoice());
+    });
+});
