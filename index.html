@@ -3,11 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Connected Page</title>
+    <title>Rock Paper Scissors</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <div class="page-shell">
+        <main class="game-shell">
+            <header class="hero">
+                <p class="eyebrow">Classic Game</p>
+                <h1>Rock, Paper, Scissors</h1>
+                <p class="tagline">Play against the computer and be the first to reach 5 points.</p>
+            </header>
+
+            <section class="card action-panel">
+                <div class="panel-header">
+                    <h2>Choose your move</h2>
+                    <p>Select one of the three options below.</p>
+                </div>
+                <div id="button-container" class="button-grid">
+                    <button id="rock" class="choice-btn">Rock</button>
+                    <button id="paper" class="choice-btn">Paper</button>
+                    <button id="scissors" class="choice-btn">Scissors</button>
+                </div>
+            </section>
+
+            <section id="results" class="card results-panel">
+                <p id="round-result" class="round-text" aria-live="polite">Click a button to start!</p>
+                <p id="score" class="score-text">Player: 0 - Computer: 0</p>
+            </section>
+        </main>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
